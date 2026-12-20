@@ -8,6 +8,9 @@ version = 0.1
 requirements = python3,pygame
 orientation = portrait
 fullscreen = 1
+android.api = 34
+android.minapi = 21
+android.ndk = 25b
 android.archs = arm64-v8a
 android.accept_sdk_license = True
 
