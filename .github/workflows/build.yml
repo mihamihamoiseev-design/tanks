@@ -16,6 +16,11 @@ jobs:
         with:
           python-version: '3.11'
 
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: 'tools platform-tools build-tools;34.0.0 platforms;android-34'
+
       - name: Install system dependencies
         run: |
           sudo apt-get update
@@ -27,14 +32,10 @@ jobs:
           python -m pip install --upgrade pip setuptools wheel
           pip install --upgrade buildozer cython virtualenv
 
-      - name: Pre-install Android Build-Tools 34.0.0
+      - name: Link pre-installed SDK to Buildozer
         run: |
           mkdir -p ~/.buildozer/android/platform
-          wget -q https://google.com -O cmdtools.zip
-          unzip -q cmdtools.zip -d ~/.buildozer/android/platform/
-          mkdir -p ~/.buildozer/android/platform/android-sdk/cmdline-tools/latest
-          mv ~/.buildozer/android/platform/cmdline-tools/* ~/.buildozer/android/platform/android-sdk/cmdline-tools/latest/ || true
-          yes | ~/.buildozer/android/platform/android-sdk/cmdline-tools/latest/bin/sdkmanager --sdk_root=$HOME/.buildozer/android/platform/android-sdk "platform-tools" "platforms;android-34" "build-tools;34.0.0"
+          ln -s $ANDROID_HOME ~/.buildozer/android/platform/android-sdk
 
       - name: Build APK
         run: |
